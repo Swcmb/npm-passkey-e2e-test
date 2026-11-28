@@ -1,0 +1,14 @@
+{
+  "name": "@ianwusb/npm-passkey-e2e-test",
+  "version": "0.0.2",
+  "description": "Disposable test package for npm passkey publisher E2E gates (Stage/Trust/OIDC)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "dsh-session-json-exporter": "export-session-json.mjs"
+  },
+  "files": [
+    "export-session-json.mjs",
+    "README.md"
+  ]
+}

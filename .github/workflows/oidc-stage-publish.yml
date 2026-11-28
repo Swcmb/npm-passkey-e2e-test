@@ -1,0 +1,20 @@
+name: oidc-stage-publish
+# Least-privilege native npm OIDC publish for the disposable E2E test package.
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Pinned action step 1: actions/checkout
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Pinned action step 2: actions/setup-node
+        uses: actions/setup-node@66f83c8206e0997178c8fd7bf1da9efccf5dd388
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish via native npm OIDC (provenance)
+        run: npm publish --provenance --access public
